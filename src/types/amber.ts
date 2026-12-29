@@ -13,6 +13,11 @@ export interface CheckResult {
   messages: string;
 }
 
+export interface BuildOptions {
+  minify?: boolean;
+  shebang?: string;
+}
+
 export interface DocsOptions {
   usage?: boolean;
 }
