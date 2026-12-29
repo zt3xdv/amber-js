@@ -20,7 +20,7 @@ export class Amber {
     const ok = result.exitCode === 0;
     return { ok, code: result.stdout, stderr: result.stderr };
   }
-
+  
   async build(code: string, options: BuildOptions = {}): Promise<string> {
     const args = ["build", "-"];
     if (options.minify) args.push("--minify");
@@ -37,16 +37,5 @@ export class Amber {
   async check(code: string): Promise<CheckResult> {
     const result = await this.compile(["check", "-"], code);
     return { ok: result.ok, messages: result.stderr || result.stdout };
-  }
-
-  async docs(code: string): Promise<string> {
-    const result = await this.runner.run({
-      args: ["docs", "input.ab", "-"],
-      files: { "input.ab": code },
-    });
-    if (result.exitCode !== 0) {
-      throw new AmberError("Amber docs failed", result.stderr);
-    }
-    return result.stdout;
   }
 }
