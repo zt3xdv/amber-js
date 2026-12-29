@@ -8,4 +8,3 @@ export type {
   RunOptions,
   RunResult,
 } from "./types/amber";
-export { default } from "./compiler";
