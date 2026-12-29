@@ -4,7 +4,7 @@
   "module": "src/index.ts",
   "type": "module",
   "scripts": {
-    "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1 --target-dir ./target",
+    "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1 --target-dir ~/amber-wasm-target; cd ..",
     "typecheck": "bun check"
   },
   "devDependencies": {
