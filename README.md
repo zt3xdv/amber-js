@@ -14,10 +14,6 @@ A Javascript API for the compiler of the programming language that compiles to B
 
 Since [Amber](https://amber-lang.com) can now compile to the `wasm32-wasip1` target (see [this pull request](https://github.com/amber-lang/amber/pull/1267)) we can just use `@bjorn3/browser_wasi_shim` to access the CLI from WASI directly, But yeah this is just a prototype and the cli is pretty limited for this case.
 
-## Examples
+---
 
-Check [examples here](./examples).
-
-## Docs
-
-Check [documentation here](./docs).
+Check [examples here](./examples) and [documentation here](./docs).
