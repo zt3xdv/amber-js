@@ -18,10 +18,6 @@ export interface BuildOptions {
   shebang?: string;
 }
 
-export interface DocsOptions {
-  usage?: boolean;
-}
-
 export interface RunResult {
   exitCode: number;
   stdout: string;

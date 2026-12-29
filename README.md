@@ -17,3 +17,7 @@ Since [Amber](https://amber-lang.com) can now compile to the `wasm32-wasip1` tar
 ## Examples
 
 Check [examples here](./examples).
+
+## Docs
+
+Check [documentation here](./docs).
