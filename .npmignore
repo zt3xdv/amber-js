@@ -1,0 +1,7 @@
+node_modules/
+amber/
+src/
+.github/
+.gitmodules
+bun.lock
+package-lock.json

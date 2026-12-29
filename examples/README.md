@@ -3,7 +3,7 @@
 These examples are written for you to check the library functionality, both on Typescript.
 
 ```ts
-import { Amber } from "../src/index.ts";
+import { Amber } from "@zt3xdv/amber-js";
 import fs from "fs/promises";
 
 const wasi = await fs.readFile("dist/amber.wasm");
@@ -20,7 +20,6 @@ main {
 `;
 const bashCode = await compiler.build(amberCode);
 ```
-
 
 ## Running
 
