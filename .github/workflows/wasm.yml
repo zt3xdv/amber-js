@@ -31,10 +31,18 @@ jobs:
       - name: Init submodules (amber + nested)
         run: git submodule update --init --recursive
 
-      - name: Install Rust (stable)
+      - name: Install Rust (1.88.0)
         uses: dtolnay/rust-toolchain@815a69c9b29cf7fc23c559d0a34954c268c4b0d9 # 1.88.0
-        with:
-          targets: wasm32-wasip1
+
+      - name: Add Rust target
+        working-directory: amber
+        run: |
+          # amber/rust-toolchain.toml pins its own toolchain (channel = "stable"),
+          # which takes precedence over the default toolchain installed above.
+          # Resolve that toolchain (auto-installs it if missing) and add the
+          # wasm target to it, so it matches what `cargo build` will use here.
+          cargo --version
+          rustup target add wasm32-wasip1
 
       - name: Build
         working-directory: amber
@@ -49,7 +57,7 @@ jobs:
             OUT_DIR="amber/target/wasm32-wasip1/debug"
           fi
           cp "${OUT_DIR}/${BIN_NAME}.wasm" "dist/${BIN_NAME}-wasm32-wasip1-${PROFILE}.wasm"
-          tar -C "${OUT_DIR}" -cJf "dist/${BIN_NAME}-wasm32-wasip1-${PROFILE}.tar.xz" "${BIN_NAME}.wasm"
+          tar -C "$OUT_DIR" -cJf "dist/${BIN_NAME}-wasm32-wasip1-${PROFILE}.tar.xz" "${BIN_NAME}.wasm"
 
       - name: Upload artifact
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
