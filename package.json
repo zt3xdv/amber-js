@@ -25,12 +25,10 @@
     "url": "https://github.com/zt3zdv/amber-js/issues"
   },
   "devDependencies": {
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
     "@types/bun": "latest"
   },
   "peerDependencies": {
     "typescript": "^7"
-  },
-  "dependencies": {
-    "@bjorn3/browser_wasi_shim": "^0.4.2"
   }
 }
