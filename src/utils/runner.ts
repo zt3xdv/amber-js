@@ -1,4 +1,4 @@
-import { WASI, File, OpenFile, ConsoleStdout } from "@bjorn3/browser_wasi_shim";
+import { WASI, File, OpenFile, ConsoleStdout, PreopenDirectory } from "@bjorn3/browser_wasi_shim";
 import type { RunOptions, RunResult } from "../types/amber";
 
 const decoder = new TextDecoder();
@@ -37,7 +37,13 @@ export class Runner {
     const stderr = collectSink();
     const stdin = new OpenFile(new File(encoder.encode(options.stdin ?? "")));
 
-    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd]);
+    const files = new Map<string, File>();
+    for (const [name, content] of Object.entries(options.files ?? {})) {
+      files.set(name, new File(encoder.encode(content)));
+    }
+    const root = new PreopenDirectory(".", files);
+
+    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd, root]);
     const instance = await WebAssembly.instantiate(this.module, {
       wasi_snapshot_preview1: wasi.wasiImport,
     });
