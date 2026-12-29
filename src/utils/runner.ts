@@ -1,0 +1,48 @@
+import { WASI, File, OpenFile, ConsoleStdout } from "@bjorn3/browser_wasi_shim";
+import type { RunOptions, RunResult } from "../types/amber";
+
+const decoder = new TextDecoder();
+const encoder = new TextEncoder();
+
+function collectSink(): { fd: ConsoleStdout; text: () => string } {
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  const fd = new ConsoleStdout((buffer: Uint8Array) => {
+    chunks.push(buffer);
+    size += buffer.byteLength;
+  });
+  const text = () => {
+    const joined = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      joined.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    return decoder.decode(joined);
+  };
+  return { fd, text };
+}
+
+export class Runner {
+  private module?: WebAssembly.Module;
+
+  constructor(private wasm: ArrayBuffer | Uint8Array) {}
+
+  async run(options: RunOptions): Promise<RunResult> {
+    if (!this.module) {
+      this.module = await WebAssembly.compile(this.wasm);
+    }
+
+    const stdout = collectSink();
+    const stderr = collectSink();
+    const stdin = new OpenFile(new File(encoder.encode(options.stdin ?? "")));
+
+    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd]);
+    const instance = await WebAssembly.instantiate(this.module, {
+      wasi_snapshot_preview1: wasi.wasiImport,
+    });
+
+    const exitCode = wasi.start(instance);
+    return { exitCode, stdout: stdout.text(), stderr: stderr.text() };
+  }
+}
