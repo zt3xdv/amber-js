@@ -1,4 +1,6 @@
 [![License](https://img.shields.io/badge/License-LGPL%20v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0)
+[![npm version](https://badge.fury.io/js/@zt3xdv%2famber-js.svg)](https://www.npmjs.com/package/@zt3xdv%2famber-js)
+[![Downloads](https://img.shields.io/npm/dm/@zt3xdv%2famber-js.svg)](https://www.npmjs.com/package/@zt3xdv%2famber-js)
 
 <div align="center">
     <img src="assets/amber.png" alt="amber logo" width="250" />
@@ -6,7 +8,7 @@
 
 # amber-js
 
-A Javascript API for the compiler of the programming language that compiles to Bash.
+A Javascript API for the compiler of the programming language that compiles to Bash. Available on [npm](https://www.npmjs.com/package/@zt3xdv%2famber-js).
 
 ## Why?
 
