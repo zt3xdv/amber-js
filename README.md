@@ -7,4 +7,3 @@
 # amber-js
 
 A Javascript API for the programming language that compiles to Bash.
-
