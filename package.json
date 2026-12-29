@@ -2,7 +2,7 @@
   "name": "@zt3xdv/amber-js",
   "description": "A Javascript API for the compiler of the programming language that compiles to Bash.",
   "module": "src/index.ts",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": "zt3xdv",
   "type": "module",
   "scripts": {

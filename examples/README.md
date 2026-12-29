@@ -21,6 +21,8 @@ main {
 const bashCode = await compiler.build(amberCode);
 ```
 
+(The npm package includes the wasm file, or you could get it from this repo's workflows)
+
 ## Running
 
 ```bash
