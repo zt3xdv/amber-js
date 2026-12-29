@@ -1,0 +1,16 @@
+{
+  "name": "@zt3xdv/amber-js",
+  "description": "A Javascript API for the programming language that compiles to Bash.",
+  "module": "src/index.ts",
+  "type": "module",
+  "scripts": {
+    "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1 --target-dir ./target",
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  }
+}
