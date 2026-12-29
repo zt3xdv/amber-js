@@ -26,4 +26,5 @@ export interface RunResult {
 export interface RunOptions {
   args: string[];
   stdin?: string;
+  files?: Record<string, string>;
 }
