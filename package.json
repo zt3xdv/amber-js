@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "bun build --minify --format=esm --target=browser --outdir=dist src/index.ts",
-    "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1 --target-dir ~/amber-wasm-target; cd ..",
+    "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1; cd ..",
     "typecheck": "bun check"
   },
   "exports": {
