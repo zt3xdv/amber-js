@@ -1,6 +1,6 @@
 # amber-js examples
 
-These examples are written for you to check the library functionality, both on Typwscript.
+These examples are written for you to check the library functionality, both on Typescript.
 
 ```ts
 import { Amber } from "../src/index.ts";
