@@ -1,4 +1,4 @@
-import { WASI, File, OpenFile, ConsoleStdout, PreopenDirectory } from "@bjorn3/browser_wasi_shim";
+import { WASI, File, OpenFile, ConsoleStdout, PreopenDirectory, wasi as wasiDefs } from "@bjorn3/browser_wasi_shim";
 import type { RunOptions, RunResult } from "../types/amber";
 
 const decoder = new TextDecoder();
@@ -43,7 +43,14 @@ export class Runner {
     }
     const root = new PreopenDirectory(".", files);
 
-    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd, root]);
+    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd, root], { debug: process.env.AMBER_JS_DEBUG || false });
+
+    const readlink = wasi.wasiImport.path_readlink;
+    wasi.wasiImport.path_readlink = (...args) => {
+      const ret = readlink(...args) as number;
+      return ret === wasiDefs.ERRNO_NOTSUP ? wasiDefs.ERRNO_INVAL : ret;
+    };
+
     const instance = await WebAssembly.instantiate(this.module, {
       wasi_snapshot_preview1: wasi.wasiImport,
     });
