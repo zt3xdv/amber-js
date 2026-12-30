@@ -4,6 +4,7 @@ import type {
   CheckRequest,
   CompilerRunResult,
   CompilerTab,
+  DownloadProgress,
   ShellTarget,
 } from "../../types/amber";
 import { buildAmber, checkAmber } from "../../utils/amberCompiler";
@@ -20,6 +21,7 @@ export function useAmber() {
   const [target, setTarget] = useState<ShellTarget>("bash-4.3");
   const [running, setRunning] = useState(false);
   const [result, setResult] = useState<CompilerRunResult | null>(null);
+  const [progress, setProgress] = useState<DownloadProgress | null>(null);
 
   useEffect(() => {
     saveJson(CODE_KEY, code);
@@ -28,14 +30,16 @@ export function useAmber() {
   async function run(files?: Record<string, string>) {
     setRunning(true);
     setResult(null);
+    setProgress(null);
+    const onProgress = (value: DownloadProgress) => setProgress(value);
     try {
       if (tab === "build") {
         const request: BuildRequest = { code, minify, shebang, target, files };
-        const data = await buildAmber(request);
+        const data = await buildAmber(request, onProgress);
         setResult({ kind: "build", ...data });
       } else {
         const request: CheckRequest = { code, target, files };
-        setResult({ kind: "check", ...(await checkAmber(request)) });
+        setResult({ kind: "check", ...(await checkAmber(request, onProgress)) });
       }
     } catch (err) {
       const message = String(err);
@@ -62,6 +66,7 @@ export function useAmber() {
     setTarget,
     running,
     result,
+    progress,
     run,
   };
 }

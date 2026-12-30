@@ -1,11 +1,33 @@
 import { useRef, useState } from "react";
-import type { CompilerRunResult } from "../../types/amber";
+import type { CompilerRunResult, DownloadProgress } from "../../types/amber";
+import { formatBytes } from "../../utils/format";
 import { AnsiText } from "./AnsiText";
 import { Icon } from "./Icon";
 
 interface OutputPanelProps {
   running: boolean;
   result: CompilerRunResult | null;
+  progress: DownloadProgress | null;
+}
+
+function DownloadBar({ progress }: { progress: DownloadProgress }) {
+  const percent = progress.total
+    ? Math.min(100, Math.round((progress.loaded / progress.total) * 100))
+    : 0;
+  const total = progress.total
+    ? ` / ${formatBytes(progress.total)}`
+    : "";
+  return (
+    <div className="download">
+      <div className="download-track">
+        <div className="download-fill" style={{ width: `${percent}%` }} />
+      </div>
+      <span className="download-label">
+        {formatBytes(progress.loaded)}
+        {total} ({percent}%)
+      </span>
+    </div>
+  );
 }
 
 function resultText(result: CompilerRunResult): string {
@@ -13,14 +35,15 @@ function resultText(result: CompilerRunResult): string {
   return result.messages;
 }
 
-export function OutputPanel({ running, result }: OutputPanelProps) {
+export function OutputPanel({ running, result, progress }: OutputPanelProps) {
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   if (running) {
     return (
-      <div className="output output-empty">
+      <div className="output output-empty output-running">
         <p>Compiling with the Amber compiler (WASM)…</p>
+        {progress && <DownloadBar progress={progress} />}
       </div>
     );
   }

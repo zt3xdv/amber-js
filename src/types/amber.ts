@@ -16,6 +16,11 @@ export interface CheckRequest {
   files?: Record<string, string>;
 }
 
+export interface DownloadProgress {
+  loaded: number;
+  total: number;
+}
+
 export interface RunResult {
   exitCode: number;
   stdout: string;

@@ -63,7 +63,11 @@ export function App() {
                 </button>
               </div>
             </div>
-            <OutputPanel running={amber.running} result={amber.result} />
+            <OutputPanel
+              running={amber.running}
+              result={amber.result}
+              progress={amber.progress}
+            />
           </div>
         )}
       </section>

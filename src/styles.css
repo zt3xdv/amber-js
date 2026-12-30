@@ -379,6 +379,39 @@ body {
   justify-content: center;
 }
 
+.output-running {
+  flex-direction: column;
+}
+
+.download {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  width: min(320px, 100%);
+}
+
+.download-track {
+  background: var(--color-border);
+  border-radius: 999px;
+  height: 6px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.download-fill {
+  background: var(--color-primary);
+  border-radius: 999px;
+  height: 100%;
+  transition: width 150ms ease;
+}
+
+.download-label {
+  color: var(--color-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
 .output-ok {
   color: var(--color-ok);
 }
