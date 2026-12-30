@@ -8,7 +8,7 @@
     "build": "bun build --minify --format=esm --target=browser --outdir=dist --dts src/index.ts",
     "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1; cd ..",
     "typecheck": "bun check",
-    "prepublish": "bash scripts/prepublish.sh"
+    "prepack": "bash scripts/prepublish.sh"
   },
   "exports": {
     ".": {
