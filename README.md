@@ -9,7 +9,7 @@
 
 # amber-js
 
-A Javascript API for the compiler of the programming language that compiles to Bash. Available on [npm](https://www.npmjs.com/package/@zt3xdv%2famber-js).
+A JavaScript API for Amber, the programming language that compiles to Bash, running on your favourite runtime or in the browser. Available on [npm](https://www.npmjs.com/package/@zt3xdv%2famber-js).
 
 ## Why?
 

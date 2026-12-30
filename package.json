@@ -1,6 +1,6 @@
 {
   "name": "@zt3xdv/amber-js",
-  "description": "A Javascript API for the compiler of the programming language that compiles to Bash.",
+  "description": "A JavaScript API for Amber, the programming language that compiles to Bash, running on your favourite runtime or in the browser.",
   "version": "0.1.5",
   "author": "zt3xdv",
   "type": "module",
