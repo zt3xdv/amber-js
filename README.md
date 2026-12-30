@@ -2,6 +2,8 @@
 
 A React demo of [@zt3xdv/amber-js](https://www.npmjs.com/package/@zt3xdv/amber-js), running the [Amber](https://amber-lang.com) compiler (the language that compiles to Bash) entirely in the browser via WebAssembly.
 
+**Try it live: [zt3xdv.github.io/amber-js](https://zt3xdv.github.io/amber-js)**
+
 [![npm version](https://badge.fury.io/js/%40zt3xdv%2Famber-js.svg)](https://www.npmjs.com/package/@zt3xdv/amber-js)
 [![License](https://img.shields.io/badge/License%20amber--js-LGPL%20v3-blue.svg)](https://www.gnu.org/licenses/lgpl-3.0.html)
 
@@ -24,5 +26,5 @@ npm start      # serve the production build
 
 ## Documentation
 
-- Library docs: [zt3xdv.github.io/amber-js](https://zt3xdv.github.io/amber-js)
+- Library docs: [github.com/zt3xdv/amber-js/tree/main/docs](https://github.com/zt3xdv/amber-js/tree/main/docs)
 - Source and examples: [github.com/zt3xdv/amber-js](https://github.com/zt3xdv/amber-js)
