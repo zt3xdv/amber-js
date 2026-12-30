@@ -1,8 +1,0 @@
-node_modules/
-amber/
-src/
-scripts/
-.github/
-.gitmodules
-bun.lock
-package-lock.json

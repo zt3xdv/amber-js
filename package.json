@@ -17,6 +17,7 @@
       "default": "./dist/index.js"
     }
   },
+  "files": ["dist"],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/zt3xdv/amber-js.git"
