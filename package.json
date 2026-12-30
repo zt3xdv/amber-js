@@ -2,7 +2,7 @@
   "name": "@zt3xdv/amber-js",
   "description": "A JavaScript API for Amber, the programming language that compiles to Bash, running on your favourite runtime or in the browser.",
   "license": "LGPL-3.0-only",
-  "version": "0.1.5",
+  "version": "0.2.0",
   "author": "zt3xdv",
   "type": "module",
   "scripts": {
