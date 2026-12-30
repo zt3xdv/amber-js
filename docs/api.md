@@ -2,7 +2,7 @@
 
 `Amber` compiles [Amber](https://github.com/amber-lang/amber) source to Bash, this package allows to get a Javascript API to compile them there.
 
-All types used here are documented in [TYPES.md](./TYPES.md).
+All types used here are documented in [types.md](./types.md).
 
 ## Creating an instance
 

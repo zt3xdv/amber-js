@@ -2,7 +2,7 @@
 
 `Runner` executes a WebAssembly program in a WASI environment (via `@bjorn3/browser_wasi_shim`) and captures its output. It is what the `Amber` class uses internally to run the compiler binary, but it works with any WASI binary: pass args and stdin, get stdout, stderr and the exit code back.
 
-Types live in [TYPES.md](./TYPES.md).
+Types live in [types.md](./types.md).
 
 ## Creating an instance
 
