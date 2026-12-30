@@ -5,6 +5,8 @@ export interface MenuItem {
   label: string;
   onSelect: () => void;
   danger?: boolean;
+  disabled?: boolean;
+  title?: string;
 }
 
 interface KebabMenuProps {
@@ -72,6 +74,8 @@ export function KebabMenu({ items }: KebabMenuProps) {
               key={item.label}
               type="button"
               className={item.danger ? "menu-item menu-item-danger" : "menu-item"}
+              disabled={item.disabled}
+              title={item.title}
               onClick={() => {
                 setOpen(false);
                 item.onSelect();

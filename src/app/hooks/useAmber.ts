@@ -10,7 +10,7 @@ import { buildAmber, checkAmber } from "../../utils/amberCompiler";
 import { sampleCode } from "../../utils/sampleCode";
 import { loadJson, saveJson } from "../../utils/storage";
 
-const CODE_KEY = "amber-js-demo:code";
+const CODE_KEY = "amber-js-demo:code:v2";
 
 export function useAmber() {
   const [code, setCode] = useState(() => loadJson<string>(CODE_KEY) ?? sampleCode);

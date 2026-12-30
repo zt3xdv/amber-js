@@ -104,12 +104,9 @@ export function FilesPanel({ fs }: FilesPanelProps) {
         <button
           type="button"
           className="icon-btn"
-          title="Add folder"
+          title="TODO: fix folders"
           aria-label="Add folder"
-          onClick={() => {
-            setError("");
-            setPrompt({ mode: "create", kind: "folder", prefix: "" });
-          }}
+          disabled
         >
           <Icon name="folder-plus" />
         </button>

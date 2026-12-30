@@ -29,7 +29,12 @@ function menuItemsFor(props: SharedProps, kind: "dir" | "file", path: string): M
   if (kind === "dir") {
     return [
       { label: "New file", onSelect: () => props.onCreate("file", path) },
-      { label: "New folder", onSelect: () => props.onCreate("folder", path) },
+      {
+        label: "New folder",
+        onSelect: () => props.onCreate("folder", path),
+        disabled: true,
+        title: "TODO: fix folders",
+      },
       { label: "Rename", onSelect: () => props.onRenameRequest(path) },
       { label: "Delete", onSelect: () => props.onDeleteRequest(path), danger: true },
     ];
@@ -146,9 +151,7 @@ export function FileTree({
   onCreate,
   onDeleteRequest,
 }: TreeProps) {
-  const [expanded, setExpanded] = useState<Set<string>>(
-    () => new Set(["", "lib"]),
-  );
+  const [expanded, setExpanded] = useState<Set<string>>(() => new Set([""]));
 
   function toggle(path: string) {
     setExpanded((current) => {

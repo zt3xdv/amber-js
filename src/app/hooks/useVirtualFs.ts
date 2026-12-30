@@ -13,16 +13,12 @@ import {
 } from "../../utils/fsTree";
 
 const initialRoot: DirNode = createNode(
-  createNode(
-    emptyDir(),
-    "lib/greeting.ab",
-    fileNode('fun greeting(to) {\n  echo("Hello " + to + "!")\n}\n'),
-  ),
-  "data/input.txt",
-  fileNode("World"),
+  emptyDir(),
+  "greeting.ab",
+  fileNode('pub fun greeting(to) {\n  echo("Hello " + to + "!")\n}\n'),
 );
 
-const STORAGE_KEY = "amber-js-demo:fs";
+const STORAGE_KEY = "amber-js-demo:fs:v2";
 
 function loadRoot(): DirNode {
   const saved = loadJson<DirNode>(STORAGE_KEY);
@@ -31,7 +27,7 @@ function loadRoot(): DirNode {
 
 export function useVirtualFs() {
   const [root, setRoot] = useState<DirNode>(loadRoot);
-  const [selected, setSelected] = useState<string | null>("lib/greeting.ab");
+  const [selected, setSelected] = useState<string | null>("greeting.ab");
 
   useEffect(() => {
     saveJson(STORAGE_KEY, root);

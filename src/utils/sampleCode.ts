@@ -1,6 +1,4 @@
-export const sampleCode = `fun greeting(to) {
-  echo("Hello " + to + "!")
-}
+export const sampleCode = `import { greeting } from "./greeting.ab"
 
 main {
   greeting("World")
