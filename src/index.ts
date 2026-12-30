@@ -5,7 +5,6 @@ export type {
   BuildOptions,
   CheckResult,
   CompilerResult,
-  DocsOptions,
   RunOptions,
   RunResult,
 } from "./types/amber";

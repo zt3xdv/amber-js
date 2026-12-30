@@ -43,19 +43,21 @@ export class Runner {
     }
     const root = new PreopenDirectory(".", files);
 
-    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd, root], { debug: process.env.AMBER_JS_DEBUG || false });
+    const wasi = new WASI(["amber", ...options.args], [], [stdin, stdout.fd, stderr.fd, root], { debug: typeof process !== "undefined" && !!process.env.AMBER_JS_DEBUG });
 
     const readlink = wasi.wasiImport.path_readlink;
-    wasi.wasiImport.path_readlink = (...args) => {
-      const ret = readlink(...args) as number;
-      return ret === wasiDefs.ERRNO_NOTSUP ? wasiDefs.ERRNO_INVAL : ret;
-    };
+    if (readlink) {
+      wasi.wasiImport.path_readlink = (...args) => {
+        const ret = readlink(...args) as number;
+        return ret === wasiDefs.ERRNO_NOTSUP ? wasiDefs.ERRNO_INVAL : ret;
+      };
+    }
 
     const instance = await WebAssembly.instantiate(this.module, {
       wasi_snapshot_preview1: wasi.wasiImport,
     });
 
-    const exitCode = wasi.start(instance);
+    const exitCode = wasi.start(instance as unknown as Parameters<typeof wasi.start>[0]);
     return { exitCode, stdout: stdout.text(), stderr: stderr.text() };
   }
 }

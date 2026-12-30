@@ -1,4 +1,4 @@
-import { Amber } from "../src/index.ts";
+import { Amber, AmberError } from "../src/index.ts";
 import fs from "fs/promises";
 
 const wasi = await fs.readFile("dist/amber.wasm");
@@ -19,5 +19,7 @@ try {
   const bashCode = await compiler.build(wrongAmberCode);
 } catch (e) {
   // e.stderr is the raw error from the Amber CLI itself
-  console.log(e.stderr);
+  if (e instanceof AmberError) {
+    console.log(e.stderr);
+  }
 }

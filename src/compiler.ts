@@ -36,6 +36,6 @@ export class Amber {
 
   async check(code: string): Promise<CheckResult> {
     const result = await this.compile(["check", "-"], code);
-    return { ok: result.ok, messages: result.stderr || result.stdout };
+    return { ok: result.ok, messages: result.stderr || result.code };
   }
 }
