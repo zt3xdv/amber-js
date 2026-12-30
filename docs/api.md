@@ -34,6 +34,7 @@ Options (`BuildOptions`):
 
 - `minify?: boolean` - passes `--minify` to the compiler.
 - `shebang?: string` - passes `--shebang <value>` to the compiler.
+- `target?: ShellTarget` - passes `--target <shell>` to the compiler (`bash-4.3`, `bash`, `bash-3.2`, `zsh`, `ksh`).
 
 On failure the promise rejects with an `AmberError`:
 
@@ -50,9 +51,9 @@ try {
 }
 ```
 
-## amber.check(code)
+## amber.check(code, options?)
 
-Runs the compiler's `check` command over the source and resolves with a `CheckResult`. It never throws on compile errors the result reports them.
+Runs the compiler's `check` command over the source and resolves with a `CheckResult`. It never throws on compile errors the result reports them. Options (`CheckOptions`): `target?: ShellTarget`, passes `--target <shell>` to the compiler.
 
 ```ts
 const { ok, messages } = await amber.check(`main { this is invalid code }`);

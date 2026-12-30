@@ -28,6 +28,12 @@ describe("Amber.build", () => {
     expect(bash.split("\n")[0]).toBe("#!/usr/bin/env zsh");
   });
 
+  test("compiles for the requested shell target", async () => {
+    const bash = await amber.build(hello, { target: "zsh" });
+
+    expect(bash.split("\n")[0]).toBe("#!/usr/bin/env zsh");
+  });
+
   test("rejects with an AmberError carrying the compiler diagnostics", async () => {
     const bad = "fun f() {\n  undefinedFunc(1)\n}\n\nmain {\n  f()\n}";
 
@@ -52,5 +58,11 @@ describe("Amber.check", () => {
 
     expect(result.ok).toBe(false);
     expect(result.messages.length).toBeGreaterThan(0);
+  });
+
+  test("accepts a shell target", async () => {
+    const result = await amber.check(hello, { target: "zsh" });
+
+    expect(result.ok).toBe(true);
   });
 });

@@ -14,10 +14,23 @@ Input for `new Amber({ ... })`.
 
 Optional second argument of `amber.build(code, options?)`.
 
-| Field      | Type      | Description                          |
-| ---------- | --------- | ------------------------------------ |
-| `minify`   | `boolean` | Adds `--minify` to the compiler args.|
-| `shebang`  | `string`  | Adds `--shebang <value>` to args.    |
+| Field      | Type          | Description                           |
+| ---------- | ------------- | ------------------------------------- |
+| `minify`   | `boolean`     | Adds `--minify` to the compiler args. |
+| `shebang`  | `string`      | Adds `--shebang <value>` to args.     |
+| `target`   | `ShellTarget` | Adds `--target <shell>` to args.      |
+
+## CheckOptions
+
+Optional second argument of `amber.check(code, options?)`.
+
+| Field    | Type          | Description                      |
+| -------- | ------------- | -------------------------------- |
+| `target` | `ShellTarget` | Adds `--target <shell>` to args. |
+
+## ShellTarget
+
+The shell the compiler generates code for: `"bash-4.3"` (alias `"bash"`), `"bash-3.2"`, `"zsh"`, or `"ksh"`.
 
 ## CompilerResult
 
