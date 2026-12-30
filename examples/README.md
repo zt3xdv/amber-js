@@ -8,7 +8,7 @@ Small examples showing how to compile [Amber](https://amber-lang.com) code to Ba
 import { Amber } from "@zt3xdv/amber-js";
 import fs from "fs/promises";
 
-const wasi = await fs.readFile("dist/amber.wasm");
+const wasi = await fs.readFile("node_modules/@zt3xdv/amber-js/dist/amber.wasm");
 const compiler = new Amber({ wasi });
 
 const amberCode = `

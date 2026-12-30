@@ -4,7 +4,7 @@
 [![CI](https://github.com/zt3xdv/amber-js/actions/workflows/check.yml/badge.svg)](https://github.com/zt3xdv/amber-js/actions/workflows/check.yml)
 
 <div align="center">
-    <img src="assets/amber.png" alt="amber logo" width="250" />
+    <img src="https://raw.githubusercontent.com/zt3xdv/amber-js/main/assets/amber.png" alt="amber logo" width="250" />
 </div>
 
 # amber-js
@@ -17,4 +17,4 @@ Since [Amber](https://amber-lang.com) can now compile to the `wasm32-wasip1` tar
 
 ---
 
-Check [examples here](./examples) and [documentation here](./docs).
+Check [examples here](https://github.com/zt3xdv/amber-js/tree/main/examples) and [documentation here](https://github.com/zt3xdv/amber-js/tree/main/docs).

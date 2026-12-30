@@ -8,6 +8,7 @@ Types live in [types.md](./types.md).
 
 ```ts
 import { Runner } from "@zt3xdv/amber-js";
+import fs from "fs/promises";
 
 const wasi = await fs.readFile("node_modules/@zt3xdv/amber-js/dist/amber.wasm"); // or some fetch implementation for the web
 const runner = new Runner(wasi);

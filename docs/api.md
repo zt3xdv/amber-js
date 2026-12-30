@@ -1,6 +1,6 @@
 # API
 
-`Amber` compiles [Amber](https://github.com/amber-lang/amber) source to Bash, this package allows to get a Javascript API to compile them there.
+`Amber` compiles [Amber](https://amber-lang.com) source to Bash. This package wraps the compiler in a JavaScript API so you can do it from Node, Bun, or the browser.
 
 All types used here are documented in [types.md](./types.md).
 

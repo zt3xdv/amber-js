@@ -1,6 +1,6 @@
 # Types
 
-All types live in `src/types/amber.ts` and are exported from the package root.
+All types are exported from the package root.
 
 ## AmberOptions
 
