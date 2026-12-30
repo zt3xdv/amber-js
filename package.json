@@ -19,10 +19,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zt3zdv/amber-js.git"
+    "url": "git+https://github.com/zt3xdv/amber-js.git"
   },
   "bugs": {
-    "url": "https://github.com/zt3zdv/amber-js/issues"
+    "url": "https://github.com/zt3xdv/amber-js/issues"
   },
   "devDependencies": {
     "@bjorn3/browser_wasi_shim": "^0.4.2",
