@@ -1,18 +1,18 @@
 {
   "name": "@zt3xdv/amber-js",
   "description": "A Javascript API for the compiler of the programming language that compiles to Bash.",
-  "module": "src/index.ts",
   "version": "0.1.5",
   "author": "zt3xdv",
   "type": "module",
   "scripts": {
-    "build": "bun build --minify --format=esm --target=browser --outdir=dist src/index.ts",
+    "build": "bun build --minify --format=esm --target=browser --outdir=dist --dts src/index.ts",
     "build:wasm": "cd amber; cargo build --release --target wasm32-wasip1; cd ..",
     "typecheck": "bun check",
     "prepublish": "bash scripts/prepublish.sh"
   },
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     }
